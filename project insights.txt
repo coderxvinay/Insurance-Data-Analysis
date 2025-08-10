@@ -1,0 +1,46 @@
+SCHEDULE REFRESH: involves setting a frequency (daily, weekly, etc.), specifying the time(s) for the refresh, and configuring data source credentials. 
+or The Refresh section is where you define the frequency and time slots to refresh the semantic model. 
+Schedule Refresh updates the overall data, it's time time consuming
+ STEPS:
+1. Publish your report and configure the data source: 
+Publish your Power BI Desktop file (.pbix) to the Power BI service. 
+Ensure your data source connections (e.g., Excel, SQL Server) are properly configured with the necessary credentials/gateway within the Power BI service. 
+2. Access the Scheduled Refresh settings: 
+Navigate to your workspace in the Power BI service.
+Locate the semantic model associated with your report.
+Click on the "Schedule refresh" icon or navigate to Refresh > Schedule refresh.
+3. Configure the Refresh Schedule:
+Turn on the refresh schedule: turn on the Toggle switch to enable scheduled refresh. 
+Set the Frequency: Choose between daily or weekly refresh. 
+Specify Time(s) Zones: Select the time(s) when you want the refresh to occur. Power BI automatically refreshes at midnight if no specific time is selected
+
+INCREMENTAL REFRESH: Updates a certain part of the data, so is faster
+-select dataflow where you want to setup the incremental refresh, on right side you will see the toggle switch, turn it on 
+-We need a datetime column in dataset to setup incremental refresh-after inserting a datetime column, select it 
+-store rows from the past- define the total period for which you want the data to be stored
+-refresh rows from the past - eg refresh data of last 10 days 
+--ie during incremnetal refresh, data from latest 10 days will be refreshed and wrt the latest date only last 5 years data will be retained.
+
+Drill Through Filter : allows users to navigate from a summary report page to a more detailed page, filtered by the selected data point.
+-on the detailed page, select the column in which you want the dril through filter, and drop it in select drill through filter pane.
+
+Implementing row level security- Assigning Roles
+modelling>Manage roles>select the columns you want to show to role 1
+-you can also view as role to check the given steps
+-after publishing the report, you can view the whole dataset us role 1 workspaces>Project>semantic model>manage options>security>Roles
+-put gmail id of a person under role 1 and he would be able to view the data as filtered for the role 1
+
+Report vs Dashboard 
+-Report is detailed insignts of the dataset consisting of various pages 
+-Report can be created in PowerBi Desktop and PowerBi service 
+-Dashboard is quick summary of 1 page only, most important information for the viewer at a glance
+- Dashboard can only be created in powerbi service only
+workspaces>Project>semantic model>pin>pin to dashboard>new dashboard
+
+Text/Sentiment Analysis
+-signin>text analytics>score Sentiment
+-score between 0-1, more towards 1 the positive the review is
+
+Add New Visual>Word cloud (signin required)
+-category->feedback
+-values->feedback-count
